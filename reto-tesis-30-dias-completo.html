@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reto Tesis en 30 Días - Lecciones Completas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #27ae60;
+      --accent: #f39c12;
+      --light: #f9f9f9;
+      --text: #333;
+      --border: #ddd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--light);
+      padding: 0;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid var(--border); }
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--primary);
+      margin: 15px 0 10px;
+    }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.4rem; color: var(--secondary); }
+    h4 { font-size: 1.2rem; }
+
+    .welcome {
+      background: #e3f2fd;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    #student-name {
+      padding: 12px;
+      width: 100%;
+      max-width: 350px;
+      margin: 15px auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin: 10px 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-success { background: var(--secondary); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+    .progress-bar {
+      height: 14px;
+      background: #ecf0f1;
+      border-radius: 7px;
+      margin: 25px 0;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .days-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 25px 0;
+    }
+    .day-btn {
+      padding: 8px 14px;
+      font-size: 14px;
+      background: #e0e0e0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 40px;
+    }
+    .day-btn.active { background: var(--primary); color: white; }
+    .day-btn.completed { background: var(--secondary); color: white; }
+
+    .lesson { display: none; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .lesson.active { display: block; animation: fadeIn 0.6s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      min-height: 120px;
+      font-size: 15px;
+    }
+
+    .prompt-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent);
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .prompt-title {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    #completion-banner {
+      display: none;
+      background: linear-gradient(135deg, #e8f5e9, #d4edda);
+      padding: 30px;
+      border-radius: 12px;
+      margin-top: 30px;
+      text-align: center;
+      border: 1px solid #c3e6cb;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 15px; }
+      .lesson { padding: 20px 15px; }
+      h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎓 Reto Tesis en 30 Días</h1>
+    <p>Construye tu protocolo de investigación con autonomía, rigor y claridad.</p>
+  </header>
+
+  <!-- Bienvenida -->
+  <div id="welcome-screen" class="welcome">
+    <h2>¡Bienvenido/a al reto!</h2>
+    <p>Ingresa tu nombre para personalizar tu experiencia:</p>
+    <input type="text" id="student-name" placeholder="Tu nombre completo" />
+    <button class="btn" onclick="saveName()">Guardar y comenzar</button>
+  </div>
+
+  <!-- Progreso -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Navegación por días -->
+  <div class="days-nav" id="days-nav"></div>
+
+  <!-- Lecciones -->
+  <div id="lessons-container"></div>
+
+  <!-- Resumen final -->
+  <div id="completion-banner">
+    <h2>🎉 ¡Felicidades! Has completado los 30 días.</h2>
+    <p>Tu protocolo de tesis está listo. Descarga tu resumen personalizado:</p>
+    <button class="btn btn-success" onclick="generateSummaryPDF()">🖨️ Descargar resumen en PDF</button>
+  </div>
+</div>
+
+<script>
+// ===== LECCIONES COMPLETAS (DÍAS 1–30) =====
+const leccionesCompletas = [
+  {
+    dia: 1,
+    titulo: "Bienvenida + elección del tema",
+    objetivo: "Transformar una inquietud personal en una idea clara y viable para desarrollar tu tesis.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>“Toda gran investigación nace de una pregunta que no te deja dormir.” Piensa en:</p>
+      <ul>
+        <li>¿Qué temas te apasionan?</li>
+        <li>¿Qué problemas has observado en tu entorno académico, laboral o social?</li>
+        <li>¿Hay algo que siempre has querido entender mejor?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Lluvia de ideas</strong><br>Escribe <strong>3 posibles temas</strong> para tu tesis. Pueden ser amplios al principio.</p>
+      <p><strong>Paso 2: Selecciona una</strong><br>Elige <strong>una</strong> de esas tres ideas que:<br>
+      - Te genere curiosidad genuina.<br>
+      - Sea relevante para tu carrera o comunidad.<br>
+      - Tenga potencial de investigarse con los recursos que tienes.</p>
+      <p><strong>Paso 3: Justifícala</strong><br>Responde en 3–5 líneas:<br>
+      <em>“¿Por qué elegiste esta idea? ¿Qué te motiva a investigarla? ¿Qué aportaría al conocimiento o a la práctica?”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Al finalizar el día, debes tener un texto breve como este:</p>
+      <blockquote>
+        <strong>Mi idea de tesis</strong>:<br>
+        “Análisis de las estrategias de autocuidado emocional en estudiantes universitarios durante periodos de evaluación.”<br><br>
+        <strong>Justificación</strong>:<br>
+        “Como estudiante, he notado altos niveles de ansiedad antes de exámenes. Quisiera explorar qué hacen mis compañeros para manejar el estrés y si esas prácticas son efectivas. Este estudio podría ayudar a diseñar programas de bienestar en mi facultad.”
+      </blockquote>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No busques la “idea perfecta” hoy. Busca una <strong>idea viva</strong>, que te invite a seguir preguntando.</li>
+        <li>Si estudias posgrado, piensa en cómo tu tesis puede contribuir a tu línea de investigación.</li>
+        <li>Si estás en grado, prioriza temas cercanos a tu realidad: tu universidad, ciudad, grupo de amigos, etc.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Prompt 1: Generar ideas a partir de intereses personales</div>
+        <p>Actúa como un mentor académico en metodología de la investigación. Yo soy un estudiante de [grado/posgrado] en [tu carrera o área]. Me interesan los siguientes temas o experiencias personales: [describe 2–3 cosas que te llaman la atención, problemas que has observado, o situaciones que te inquietan]. Con base en eso, sugiéreme tres posibles ideas de investigación que sean viables, relevantes y alineadas con mi formación.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Prompt 2: Redactar una justificación personal</div>
+        <p>Voy a investigar: “[tu idea de tesis]”. Quiero escribir una justificación personal en 4–6 líneas que incluya: por qué este tema me interesa (desde mi experiencia), qué problema o vacío percibo, y qué valor podría tener esta investigación para otros. NO escribas la justificación por mí. En su lugar, hazme 3 preguntas poderosas que me ayuden a descubrir lo que realmente quiero decir.</p>
+      </div>
+    `,
+    actividades: ["Escribe 3 posibles temas para tu tesis.", "Elige uno y justifícalo en 3–5 líneas."]
+  },
+  {
+    dia: 2,
+    titulo: "Delimita tu objeto de estudio",
+    objetivo: "Transformar tu idea general en un objeto de estudio claramente delimitado que responda a: ¿qué?, ¿dónde? y ¿cuándo?",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Piensa en tu idea del Día 1. Ahora pregúntate:</p>
+      <ul>
+        <li>¿Sobre <strong>qué fenómeno, grupo, proceso o problema</strong> quiero investigar exactamente?</li>
+        <li>¿En <strong>qué lugar o contexto</strong> ocurre? (ej.: una universidad, un barrio, una plataforma digital)</li>
+        <li>¿En <strong>qué periodo temporal</strong> se desarrollará mi estudio?</li>
+      </ul>
+      <p>Si no puedes responder estas tres preguntas con claridad, tu tema aún está demasiado amplio.</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Responde las tres preguntas clave</strong></p>
+      <ul>
+        <li><strong>¿Qué?</strong> → Mi estudio se enfoca en: _________________________</li>
+        <li><strong>¿Dónde?</strong> → Se llevará a cabo en: _________________________</li>
+        <li><strong>¿Cuándo?</strong> → Durante el periodo: _________________________</li>
+      </ul>
+      <p><strong>Paso 2: Crea un mapa mental simple</strong><br>Dibuja un círculo central con tu “objeto de estudio” y tres ramas: Qué, Dónde, Cuándo.</p>
+      <p><strong>Paso 3: Escribe una oración integradora</strong><br>Combina las tres respuestas en una sola oración clara:<br>
+      <em>“Este estudio analizará [qué] en [dónde] durante [cuándo].”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una oración delimitadora como esta:</p>
+      <blockquote>
+        “Este estudio explorará las percepciones sobre ciberseguridad parental en madres y padres de niñas entre 8 y 12 años en escuelas públicas urbanas de Bogotá, durante el primer semestre de 2026.”
+      </blockquote>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si dices “los jóvenes”, pregunta: ¿de qué edad? ¿de qué país?</li>
+        <li>Si dices “las redes sociales”, especifica: ¿Instagram? ¿TikTok?</li>
+        <li><strong>Menos es más</strong>: mejor estudiar bien a 20 personas que mal a 200.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Prompt: Delimitar el "qué"</div>
+        <p>Mi idea general es: “[tu idea del Día 1]”. Necesito convertirla en un objeto de estudio concreto. Actúa como un tutor de metodología y ayúdame a formular tres versiones más precisas de mi objeto de estudio, usando esta estructura: “[Fenómeno/proceso/comportamiento] en [grupo específico]”.</p>
+      </div>
+    `,
+    actividades: ["Responde: ¿Qué? ¿Dónde? ¿Cuándo?", "Crea un mapa mental simple.", "Escribe una oración integradora."]
+  },
+  {
+    dia: 3,
+    titulo: "Contexto y espacio temporal",
+    objetivo: "Profundizar en el entorno social, institucional o cultural de tu estudio y justificar por qué el periodo elegido es significativo.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu oración del Día 2. Ahora pregúntate:</p>
+      <ul>
+        <li>¿Qué está ocurriendo <strong>en ese contexto</strong> que hace relevante mi estudio? (ej.: reformas educativas, crisis económica, una nueva política)</li>
+        <li>¿Por qué <strong>este momento específico</strong> (mes, semestre, año) es clave? (ej.: post-pandemia, inicio de un programa)</li>
+        <li>¿Hay factores históricos, sociales o culturales que den sentido a investigar <strong>ahora</strong>?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Describe tu contexto en tres niveles</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Nivel</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Pregunta</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Tu respuesta</th>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Micro</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Qué ocurre específicamente en el lugar donde investigaré?</td>
+          <td style="padding:10px; border:1px solid #ddd;"></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Meso</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Qué políticas, tendencias locales o sectoriales influyen?</td>
+          <td style="padding:10px; border:1px solid #ddd;"></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Macro</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Qué fenómenos nacionales o globales dan sentido a este momento?</td>
+          <td style="padding:10px; border:1px solid #ddd;"></td>
+        </tr>
+      </table>
+
+      <p><strong>Paso 2: Justifica tu periodo temporal</strong><br>
+      Escribe 2–3 líneas respondiendo:<br>
+      <em>“El periodo [tu periodo] es relevante porque…”</em></p>
+
+      <p><strong>Paso 3: Sintetiza en un párrafo contextual</strong><br>
+      Combina todo en un texto breve (5–7 líneas):<br>
+      <em>“Este estudio se realiza en [contexto], un entorno caracterizado por [descripción breve]. En los últimos [meses/años], [evento o tendencia] ha generado [efecto]. A nivel nacional/global, [fenómeno macro] refuerza la pertinencia de explorar [tu tema]. Por ello, el periodo [fecha] ofrece una ventana crítica para entender [problema].”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un cuadro de contexto (micro/meso/macro), una justificación del periodo y un párrafo contextual listo para incluir en tu protocolo.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No necesitas datos estadísticos hoy; basta con observaciones razonables.</li>
+        <li>Si investigas en tu universidad, menciona cambios recientes: nuevas materias, crisis presupuestal, etc.</li>
+        <li>Si tu tema es digital, el “dónde” puede ser una plataforma, y el “cuándo” puede vincularse a un evento viral.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para desarrollar el contexto en tres niveles</div>
+        <p>Mi estudio se enfoca en [tu objeto] en [tu contexto] durante [tu periodo]. Ayúdame a identificar posibles factores relevantes en tres niveles: Micro (¿qué ocurre específicamente en ese lugar?), Meso (¿qué políticas o tendencias locales influyen?), Macro (¿qué fenómenos nacionales o globales dan sentido a este momento?). Dame ideas basadas en realidades comunes, sin inventar datos.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el párrafo contextual</div>
+        <p>Tengo estos elementos: Contexto: [tu descripción], Periodo: [tu fecha], Fenómeno: [tu objeto]. Ayúdame a redactar un párrafo de contexto académico (5–7 líneas) que suene natural, sin jerga innecesaria, y que yo pueda editar después con mis propias palabras.</p>
+      </div>
+    `,
+    actividades: ["Completa cuadro de contexto (micro/meso/macro).", "Justifica tu periodo temporal.", "Redacta párrafo contextual."]
+  },
+  {
+    dia: 4,
+    titulo: "Búsqueda rápida de antecedentes",
+    objetivo: "Realizar una búsqueda estratégica y eficaz de 3–5 investigaciones previas relacionadas con tu tema, y resumir sus aportes clave.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Antes de buscar, pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>palabras clave</strong> definen mi objeto de estudio?</li>
+        <li>¿Qué quiero saber de los estudios anteriores? ¿Han estudiado algo similar? ¿Qué métodos usaron? ¿Qué dejaron pendiente?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Define tus palabras clave</strong><br>
+      Escribe 3–5 términos esenciales. Combínalos con sinónimos.<br>
+      Ejemplo: Principal: <code>autocuidado emocional</code>, Alternativas: <code>regulación emocional</code>, <code>manejo del estrés</code>.</p>
+
+      <p><strong>Paso 2: Busca en fuentes académicas confiables</strong><br>
+      Usa: <a href="https://scholar.google.com" target="_blank">Google Scholar</a>, <a href="https://scielo.org" target="_blank">Scielo</a>, <a href="https://www.redalyc.org" target="_blank">Redalyc</a>.<br>
+      🔍 Consejo: Usa comillas para frases exactas: <code>"autocuidado emocional"</code>.</p>
+
+      <p><strong>Paso 3: Selecciona 3 artículos relevantes</strong><br>
+      Elige aquellos que sean recientes (últimos 5 años), estén en un idioma que domines y traten un tema cercano al tuyo.</p>
+
+      <p><strong>Paso 4: Completa esta ficha para cada artículo</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Artículo #</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Título</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">¿Qué investigó?</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">¿Cómo lo hizo?</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">¿Qué encontró?</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">¿Qué no abordó?</th>
+        </tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">1</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">2</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">3</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una lista de 3 artículos con sus fichas completas y una oración que sintetice: <em>“Hasta ahora, se ha estudiado [tema] principalmente desde [enfoque], pero falta explorar [tu aporte potencial].”</em></p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si no encuentras nada exactamente igual, ¡no te preocupes! Eso puede ser una oportunidad.</li>
+        <li>Prioriza la relevancia conceptual sobre la coincidencia literal.</li>
+        <li>Guarda los enlaces o DOI de los artículos para citarlos después.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para generar palabras clave efectivas</div>
+        <p>Mi objeto de estudio es: '[tu oración del Día 2]'. Ayúdame a identificar 4–5 palabras clave y 2 combinaciones de búsqueda efectivas para Google Scholar o Scielo. Incluye sinónimos académicos comunes en español.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para identificar vacíos de investigación</div>
+        <p>Basado en estos tres hallazgos: 1. [Hallazgo 1], 2. [Hallazgo 2], 3. [Hallazgo 3]. ¿Qué aspectos importantes parecen estar ausentes o poco explorados? Sugiere 2 posibles vacíos que podrían justificar mi estudio.</p>
+      </div>
+    `,
+    actividades: ["Define palabras clave.", "Busca en Google Scholar o Scielo.", "Completa ficha de antecedentes."]
+  },
+  {
+    dia: 5,
+    titulo: "Planteamiento del problema",
+    objetivo: "Redactar un problema general y tres problemas específicos que sean precisos, viables y alineados con tu objeto de estudio.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tus días anteriores: tu objeto delimitado (Día 2), tu contexto (Día 3) y tus antecedentes (Día 4). Ahora pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>duda, contradicción o necesidad</strong> surge de esa combinación?</li>
+        <li>¿Qué <strong>no sabemos aún</strong> sobre este tema, a pesar de los estudios existentes?</li>
+        <li>¿Qué <strong>consecuencia práctica o teórica</strong> tendría responder esta pregunta?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Identifica la “tensión” central</strong><br>
+      Completa: <em>“Aunque se sabe que _______________, no está claro cómo/por qué/cuál es el impacto de _______________ en _______________.”</em></p>
+
+      <p><strong>Paso 2: Formula el problema general</strong><br>
+      Usa una estructura clara:
+      <ul>
+        <li><strong>Descriptiva</strong>: “¿Cuáles son las características de…?”</li>
+        <li><strong>Relacional</strong>: “¿Cuál es la relación entre X y Y…?”</li>
+        <li><strong>Explicativa</strong>: “¿Por qué ocurre X en el contexto Y…?”</li>
+      </ul>
+      ✅ Debe ser una sola pregunta, incluir tu objeto, contexto y periodo, y evitar juicios de valor.</p>
+
+      <p><strong>Paso 3: Deriva 3 problemas específicos</strong><br>
+      Cada uno debe:
+      <ul>
+        <li>Abordar una dimensión concreta del problema general,</li>
+        <li>Ser más enfocado y operativo,</li>
+        <li>Poder responderse con datos.</li>
+      </ul></p>
+
+      <p><strong>Paso 4: Verifica coherencia</strong><br>
+      Pregúntate: ¿Mis problemas específicos desglosan el general? ¿Todos están dentro de mi objeto delimitado?</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un problema general redactado como pregunta, tres problemas específicos alineados, y una breve nota de coherencia.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Evita problemas que comienzan con “¿Cómo mejorar…?” → eso es una propuesta, no un problema investigable.</li>
+        <li>Si tu problema tiene más de una pregunta, divídelo.</li>
+        <li>Usa verbos como: identificar, describir, analizar, explorar, comparar, evaluar.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para identificar la tensión investigable</div>
+        <p>Tengo estos elementos: Objeto: [tu objeto], Contexto: [tu contexto], Antecedentes: [resumen breve]. Ayúdame a formular 2–3 frases del tipo: ‘Aunque se sabe que X, no está claro Y’. Que reflejen un vacío real y viable.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para derivar problemas específicos</div>
+        <p>A partir de este problema general: '[tu problema]', sugiere tres problemas específicos que: sean observables o medibles, no se superpongan, y cubran dimensiones distintas (ej.: quién, cómo, con qué efecto). Usa lenguaje preciso, sin jerga innecesaria.</p>
+      </div>
+    `,
+    actividades: ["Identifica la tensión central.", "Formula problema general.", "Deriva tres problemas específicos."]
+  },
+  {
+    dia: 6,
+    titulo: "Objetivos de investigación",
+    objetivo: "Redactar un objetivo general y tres objetivos específicos que sean coherentes con tu problema, medibles y orientados a la acción investigativa.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema del Día 5. Ahora pregúntate:</p>
+      <ul>
+        <li>Si respondo a esa pregunta, <strong>¿qué habré hecho exactamente?</strong></li>
+        <li>¿Qué <strong>acciones concretas</strong> realizaré como investigador/a? (ej.: describir, identificar, analizar)</li>
+        <li>¿Cómo podré saber, al final, si cumplí mi propósito?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Elige verbos adecuados según tu enfoque</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Tipo de estudio</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Verbos recomendados</th>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Exploratorio</td>
+          <td style="padding:10px; border:1px solid #ddd;">Explorar, identificar, reconocer</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Descriptivo</td>
+          <td style="padding:10px; border:1px solid #ddd;">Describir, caracterizar, registrar</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Explicativo</td>
+          <td style="padding:10px; border:1px solid #ddd;">Analizar, explicar, determinar, evaluar</td>
+        </tr>
+      </table>
+      <p>⚠️ Evita: “mejorar”, “proponer”, “solucionar”.</p>
+
+      <p><strong>Paso 2: Formula el objetivo general</strong><br>
+      Estructura: <em>“[Verbo] + [objeto de estudio] + en [contexto] durante [periodo].”</em></p>
+
+      <p><strong>Paso 3: Deriva tres objetivos específicos</strong><br>
+      Cada uno debe ser más concreto, usar un verbo preciso y corresponder a un problema específico.</p>
+
+      <p><strong>Paso 4: Verifica alineación</strong><br>
+      Haz una tabla rápida: ¿Cada objetivo específico responde a un problema específico?</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un objetivo general redactado con verbo, objeto, contexto y periodo; tres objetivos específicos alineados; y una tabla breve de verificación.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si tu objetivo dice “comprender por qué…”, asegúrate de que tu diseño permita acceder a razones (ej.: entrevistas).</li>
+        <li>En cuantitativos, prioriza verbos como *determinar*, *medir*, *comparar*.</li>
+        <li>En cualitativos, usa *explorar*, *interpretar*, *revelar*.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el objetivo general</div>
+        <p>Transforma este problema en un objetivo general claro: '[tu problema general]'. Incluye el contexto y periodo. Dame dos versiones ligeramente distintas para que elija.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar coherencia problema-objetivo</div>
+        <p>Revisa este par: Problema: '¿Cuál es la relación entre X y Y?', Objetivo: 'Describir X y Y'. ¿Son coherentes? Si no, sugiere un objetivo que sí lo sea.</p>
+      </div>
+    `,
+    actividades: ["Elige verbos adecuados.", "Formula objetivo general.", "Deriva tres objetivos específicos."]
+  },
+  {
+    dia: 7,
+    titulo: "Autoevaluación Fase 1",
+    objetivo: "Revisar críticamente todo lo construido (Días 1–6) mediante una rúbrica de autoevaluación y tomar decisiones conscientes antes de avanzar.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Detente un momento. Mira atrás:</p>
+      <ul>
+        <li>¿Tu tema sigue generándote curiosidad?</li>
+        <li>¿Tu problema y objetivos forman una cadena lógica?</li>
+        <li>¿Podrías explicar tu estudio en 2 minutos a un compañero?</li>
+      </ul>
+      <p>Si algo suena forzado, vago o poco motivador… ahora es el momento de ajustarlo.</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Usa la Rúbrica de Coherencia Lógica</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Criterio</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">¿Lo cumplo?</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Observaciones</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Claridad del tema</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Delimitación (¿qué?, ¿dónde?, ¿cuándo?)</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Problema investigable</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Alineación problema-objetivos</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Viabilidad</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Motivación personal</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 2: Toma una decisión consciente</strong><br>
+      Elige una opción:
+      <ul>
+        <li>✅ <strong>Sigo adelante</strong>: Todo está alineado.</li>
+        <li>🔧 <strong>Ajusto algo</strong>: Modifico mi objeto, problema u objetivos.</li>
+        <li>💡 <strong>Reinicio con nueva idea</strong>: Si este tema ya no me motiva.</li>
+      </ul></p>
+
+      <p><strong>Paso 3: Escribe tu "Declaración de intención"</strong><br>
+      En 4–5 líneas: <em>“Mi investigación se enfocará en [objeto] en [contexto] durante [periodo]. Buscaré responder a [problema general] mediante [breve mención del enfoque]. Lo haré porque [motivación personal + relevancia].”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu rúbrica de autoevaluación completada, una decisión clara y tu Declaración de intención escrita.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Sé honesto/a contigo mismo/a: una tesis mal planteada hoy se convierte en crisis a los 6 meses.</li>
+        <li>La motivación personal es tan importante como el rigor metodológico.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para revisar coherencia global</div>
+        <p>Tengo estos elementos: Objeto: [tu objeto], Problema general: [tu problema], Objetivo general: [tu objetivo], Enfoque: [cuantitativo/cualitativo/mixto]. ¿Hay coherencia lógica entre ellos? Señala cualquier incongruencia.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para fortalecer la declaración de intención</div>
+        <p>Basado en mi rúbrica, mi motivación es: [tu razón personal]. Mi estudio es relevante porque: [tu justificación]. Ayúdame a redactar una 'Declaración de intención' clara, concisa y con voz propia (máximo 6 líneas).</p>
+      </div>
+    `,
+    actividades: ["Completa rúbrica de coherencia.", "Toma decisión consciente.", "Escribe declaración de intención."]
+  },
+  {
+    dia: 8,
+    titulo: "Paradigmas de investigación",
+    objetivo: "Comprender los principales paradigmas de investigación (positivista, interpretativo, crítico) y elegir el que mejor se alinea con tu pregunta y postura epistemológica.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Antes de conocer teorías, piensa en tu postura personal:</p>
+      <ul>
+        <li>¿Crees que la realidad es <strong>objetiva</strong> (existe igual para todos) o <strong>subjetiva</strong> (construida por las personas)?</li>
+        <li>¿Tu objetivo es <strong>medir y predecir</strong>… o <strong>comprender significados</strong>… o <strong>transformar una injusticia</strong>?</li>
+        <li>¿Qué valor tiene para ti la <strong>voz de los participantes</strong>: ¿son fuentes de datos o co-autores del conocimiento?</li>
+      </ul>
+
+      <h3>📚 Guía visual de paradigmas</h3>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Paradigma</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Visión de la realidad</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Objetivo</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Enfoque típico</th>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Positivista</td>
+          <td style="padding:10px; border:1px solid #ddd;">Objetiva, medible, externa</td>
+          <td style="padding:10px; border:1px solid #ddd;">Explicar, predecir, controlar</td>
+          <td style="padding:10px; border:1px solid #ddd;">Cuantitativo</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Interpretativo</td>
+          <td style="padding:10px; border:1px solid #ddd;">Subjetiva, construida socialmente</td>
+          <td style="padding:10px; border:1px solid #ddd;">Comprender significados, experiencias</td>
+          <td style="padding:10px; border:1px solid #ddd;">Cualitativo</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Crítico</td>
+          <td style="padding:10px; border:1px solid #ddd;">Histórica, moldeada por poder</td>
+          <td style="padding:10px; border:1px solid #ddd;">Transformar, empoderar, denunciar injusticias</td>
+          <td style="padding:10px; border:1px solid #ddd;">Cualitativo o mixto</td>
+        </tr>
+      </table>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Autoevaluación de postura epistemológica</strong><br>
+      Responde:
+      <ol>
+        <li>¿Mi fenómeno puede medirse numéricamente? → Sí / No</li>
+        <li>¿Lo más importante es capturar la voz de las personas? → Sí / No</li>
+        <li>¿Mi estudio busca cambiar una situación injusta? → Sí / No</li>
+      </ol></p>
+
+      <p><strong>Paso 2: Justifica tu elección</strong><br>
+      Escribe 3–4 líneas: <em>“Elijo el paradigma [nombre] porque mi investigación busca [objetivo], y este enfoque me permite [razón]. Además, mi postura sobre la realidad es que [tu visión].”</em></p>
+
+      <p><strong>Paso 3: Verifica coherencia con tu diseño</strong><br>
+      Revisa: si elegiste positivista, ¿tu problema es relacional/explicativo? Si interpretativo, ¿tu problema es exploratorio/descriptivo?</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu paradigma elegido, una justificación breve (3–4 líneas) y una nota de coherencia con tu enfoque metodológico.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No se trata de “elegir lo correcto”, sino de ser coherente.</li>
+        <li>Si usas enfoque mixto, suele predominar un paradigma.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para identificar tu paradigma según tu problema</div>
+        <p>Mi problema de investigación es: '[tu problema]'. Mi objetivo es: '[tu objetivo]'. ¿Qué paradigma (positivista, interpretativo o crítico) se alinea mejor con esta intención? Explica por qué en términos prácticos, no teóricos.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar coherencia con el enfoque</div>
+        <p>Elegí el paradigma [X] y planeo usar [método]. ¿Es coherente? Si no, ¿qué ajuste sugieres: cambiar el paradigma o el método?</p>
+      </div>
+    `,
+    actividades: ["Reflexiona sobre tu postura epistemológica.", "Elige paradigma.", "Justifica tu elección."]
+  },
+  {
+    dia: 9,
+    titulo: "Teorías clave",
+    objetivo: "Seleccionar 2–3 teorías, modelos o conceptos centrales que ayuden a comprender, explicar o interpretar tu fenómeno de estudio.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema de investigación y pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>conceptos clave</strong> aparecen en mi pregunta?</li>
+        <li>¿Qué autores o enfoques ya mencionaban los <strong>antecedentes</strong> que revisaste (Día 4)?</li>
+        <li>¿Qué <strong>explicación o lente conceptual</strong> me ayudaría a entender mejor lo que ocurre?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Extrae tus conceptos nucleares</strong><br>
+      De tu problema u objetivo, identifica 3–5 palabras clave conceptuales.<br>
+      Ejemplo: Problema: *“¿Cómo influyen las estrategias de autocuidado emocional en el bienestar de estudiantes universitarios?”*<br>
+      Conceptos: <strong>autocuidado emocional</strong>, <strong>bienestar</strong>, <strong>estrés académico</strong>, <strong>regulación emocional</strong></p>
+
+      <p><strong>Paso 2: Busca teorías o modelos asociados</strong><br>
+      Usa Google Scholar: <code>"[concepto] teoría"</code> o <code>"[concepto] modelo" + [tu área]</code>.<br>
+      Revisa los marcos teóricos de los artículos del Día 4.</p>
+
+      <p><strong>Paso 3: Selecciona 2–3 referentes clave</strong><br>
+      Para cada uno, completa esta ficha:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Nombre de la teoría / modelo / autor</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Año</th>
+          <th style="text-align:left; padding:8; background:#f1f1f1; border:1px solid #ddd;">¿Qué explica o propone?</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">¿Por qué es útil para MI estudio?</th>
+        </tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una lista de 3–5 conceptos nucleares, una tabla con 2–3 teorías/modelos/autores clave, y una nota breve: <em>“Estas teorías me servirán para [analizar/clasificar/interpretar] ______ en mi estudio.”</em></p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Prioriza utilidad sobre fama. Mejor una teoría reciente y específica que una clásica que no encaja.</li>
+        <li>En temas emergentes, puedes usar marcos conceptuales recientes (2020–2025).</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para encontrar teorías por concepto</div>
+        <p>Mi concepto clave es '[tu concepto]' en el contexto de '[tu objeto]'. Sugiere 2–3 teorías, modelos o autores relevantes en español (o traducibles) que hayan abordado este concepto en los últimos 10 años. Incluye año y aporte principal.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para evaluar la pertinencia de una teoría</div>
+        <p>La Teoría X propone [resumen]. Mi estudio explora [tu problema]. ¿Es realmente útil para mi investigación, o sería forzado incluirla? Justifica en términos prácticos.</p>
+      </div>
+    `,
+    actividades: ["Extrae conceptos nucleares.", "Busca teorías asociadas.", "Completa ficha teórica."]
+  },
+  {
+    dia: 10,
+    titulo: "Esquema del marco teórico",
+    objetivo: "Crear un esquema visual o conceptual que muestre las relaciones entre tus teorías, conceptos y variables, como base para la redacción futura.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Antes de redactar, pregúntate:</p>
+      <ul>
+        <li>¿Mis teorías <strong>se complementan</strong>, <strong>contrastan</strong> o <strong>se aplican secuencialmente</strong>?</li>
+        <li>¿Hay <strong>conceptos centrales</strong> que actúan como puentes entre ellas?</li>
+        <li>¿Cómo se relacionan estos conceptos con los <strong>elementos de mi estudio</strong> (población, variables, contexto)?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Elige un formato de esquema</strong></p>
+      <ul>
+        <li><strong>Mapa conceptual</strong>: ideal si hay relaciones jerárquicas o lógicas.</li>
+        <li><strong>Diagrama de flujo</strong>: útil si hay procesos o secuencias.</li>
+        <li><strong>Tabla temática</strong>: perfecta si comparas teorías o dimensiones.</li>
+      </ul>
+
+      <p><strong>Paso 2: Incluye estos elementos mínimos en tu esquema</strong></p>
+      <ul>
+        <li>Tu <strong>fenómeno central</strong> (en el centro o al inicio).</li>
+        <li>Los <strong>2–3 referentes teóricos</strong> seleccionados (Día 9).</li>
+        <li><strong>Conceptos clave</strong> de cada teoría (máx. 3 por teoría).</li>
+        <li><strong>Relaciones</strong>: usa flechas, conectores o colores.</li>
+        <li><strong>Vinculación con tu estudio</strong>: añade una nota como “esto me servirá para analizar X”.</li>
+      </ul>
+
+      <p><strong>Paso 3: Verifica la lógica del esquema</strong><br>
+      Haz estas preguntas:
+      <ul>
+        <li>¿Todo lo que incluí aparecerá en mi marco escrito?</li>
+        <li>¿Se entiende por qué elegí estas teorías y no otras?</li>
+        <li>¿El esquema responde implícitamente a mi problema?</li>
+      </ul></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un esquema visual (imagen, PDF o enlace) de tu marco teórico y una breve descripción escrita (3–4 líneas) que explique su lógica.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No busques perfección estética; busca claridad conceptual.</li>
+        <li>Guarda tu esquema: lo usarás el Día 13 para redactar el marco teórico.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para estructurar el esquema según tu enfoque</div>
+        <p>Mi estudio es [cuantitativo/cualitativo] y uso las teorías: - [Teoría 1]: aporta [X], - [Teoría 2]: aporta [Y]. Sugiere una estructura lógica para mi marco teórico: ¿debo presentarlas juntas, secuencialmente o por dimensiones? Dame un esquema textual simple.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para convertir el esquema en estructura de redacción</div>
+        <p>Basado en mi esquema, sugiere una estructura de secciones para mi marco teórico escrito (con títulos y subtítulos lógicos).</p>
+      </div>
+    `,
+    actividades: ["Elige formato de esquema.", "Incluye teorías y relaciones.", "Verifica lógica."]
+  },
+  {
+    dia: 11,
+    titulo: "Fundamentación conceptual",
+    objetivo: "Elaborar un glosario personal de conceptos operativos que defina con claridad los términos clave de tu estudio, basados en autores confiables y adaptados a tu contexto.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema y objetivos. Subraya todas las <strong>palabras clave</strong> que podrían tener más de un significado:</p>
+      <ul>
+        <li>¿Qué entiendes tú por “bienestar”?, ¿lo mismo que la OMS?</li>
+        <li>¿“Estrategias de autocuidado” incluye dormir bien, hacer ejercicio, hablar con amigos…?</li>
+        <li>¿“Participación” es asistir, opinar, decidir?</li>
+      </ul>
+      <p>Sin definiciones claras, tu lectura y análisis serán inconsistentes.</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Selecciona 4–6 conceptos nucleares</strong><br>
+      Elige solo los términos esenciales para tu estudio.</p>
+
+      <p><strong>Paso 2: Busca definiciones académicas confiables</strong><br>
+      Para cada concepto, busca en libros, artículos o manuales reconocidos. Anota: autor, año y definición textual.</p>
+
+      <p><strong>Paso 3: Elabora tu definición operativa</strong><br>
+      Combina la fuente académica con tu contexto. Usa esta estructura:<br>
+      <em>“[Concepto]”: Según [Autor, año], se refiere a “[definición textual]”. En este estudio, se entiende como [tu adaptación contextualizada].”</em></p>
+
+      <p><strong>Paso 4: Organiza tu glosario personal</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Concepto</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Definición teórica (Autor, año)</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Definición operativa (en mi estudio)</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una lista de 4–6 conceptos clave, un glosario personal con definiciones teóricas y operativas, y todas las fuentes listas para citar en APA.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>La definición operativa es la que usarás para analizar tus datos.</li>
+        <li>En cuantitativos, guiará la operacionalización de variables. En cualitativos, orientará categorías de análisis.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para encontrar definiciones académicas confiables</div>
+        <p>Busca una definición académica reciente (últimos 10 años) y reconocida de '[tu concepto]' en el campo de [tu área]. Proporciona autor, año y la definición textual exacta.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para formular una definición operativa</div>
+        <p>Tengo esta definición teórica: '[definición] (Autor, año)'. Mi estudio se enfoca en [tu objeto y contexto]. Ayúdame a redactar una definición operativa clara, en primera persona académica ('en este estudio...'), que sea fiel a la fuente pero aplicable a mi caso.</p>
+      </div>
+    `,
+    actividades: ["Selecciona 4–6 conceptos clave.", "Busca definiciones académicas.", "Elabora definiciones operativas."]
+  },
+  {
+    dia: 12,
+    titulo: "Antecedentes profundos",
+    objetivo: "Identificar, analizar y sintetizar 6–8 investigaciones relevantes para mapear el estado actual del conocimiento sobre tu tema y justificar claramente la pertinencia de tu estudio.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60–75 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu búsqueda del Día 4. Ahora pregúntate:</p>
+      <ul>
+        <li>¿Esas fuentes siguen siendo las más relevantes?</li>
+        <li>¿Hay estudios más recientes (2023–2026)?</li>
+        <li>¿Investigaciones en mi país o región que antes no vi?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Refina tu estrategia de búsqueda</strong><br>
+      Usa combinaciones más precisas en Google Scholar, Scielo o Redalyc:<br>
+      - Incluye año: <code>desde 2020</code><br>
+      - Usa operadores booleanos: <code>"autocuidado emocional" AND "estudiantes universitarios" NOT "secundaria"</code></p>
+
+      <p><strong>Paso 2: Completa la Matriz de Antecedentes</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 12px;">
+        <tr>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Nº</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Autor(es) y año</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Título</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Objetivo</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Método</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Hallazgos clave</th>
+          <th style="text-align:left; padding:8px; background:#f1f1f1; border:1px solid #ddd;">Limitaciones o vacíos</th>
+        </tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">1</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">2</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">3</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">4</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">5</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:8px; border:1px solid #ddd;">6</td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td><td style="padding:8px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 3: Sintetiza tendencias y brechas</strong></p>
+      <ul>
+        <li><strong>Tendencias</strong>: “La mayoría de los estudios recientes (2020–2025) sobre [tema] se han centrado en [X], usando principalmente [método].”</li>
+        <li><strong>Vacíos y oportunidad</strong>: “Sin embargo, pocos abordan [tu enfoque específico], especialmente en [tu contexto].”</li>
+      </ul>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una matriz de antecedentes con 6 estudios completos, dos párrafos de síntesis (tendencias y vacíos), y todos los datos listos para citar en APA.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si no encuentras estudios en tu país, eso es un vacío válido.</li>
+        <li>No copies abstracts; parafrasea con tus palabras y cita siempre.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para resumir un artículo rápidamente</div>
+        <p>Este es el abstract de un artículo: '[pega el texto]'. Resume en 3 líneas: objetivo, método y hallazgo principal. Usa tus propias palabras.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar la síntesis de antecedentes</div>
+        <p>Ayúdame a escribir un párrafo académico que diga: 'Los estudios recientes se han enfocado en..., pero falta...'. Usa estos elementos: Tema: [tu tema], Tendencia: [lo que predomina], Vacío: [lo que tú abordarás].</p>
+      </div>
+    `,
+    actividades: ["Refina estrategia de búsqueda.", "Completa matriz de antecedentes.", "Sintetiza tendencias y vacíos."]
+  },
+  {
+    dia: 13,
+    titulo: "Redacción del marco teórico",
+    objetivo: "Escribir una sección de marco teórico integrada y argumentativa (800–1200 palabras) que muestre cómo las teorías, conceptos y antecedentes sustentan tu estudio.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 75–90 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Antes de escribir, recuerda:</p>
+      <ul>
+        <li>Tu marco debe <strong>responder implícitamente a tu problema</strong>.</li>
+        <li>No se trata de “mencionar todo lo que encontraste”, sino de <strong>seleccionar lo esencial y conectarlo con lógica</strong>.</li>
+        <li>La voz principal eres <strong>tú</strong>, no los autores que citas.</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Usa la estructura narrativa sugerida</strong></p>
+      <ol>
+        <li><strong>Introducción al marco</strong> (1 párrafo): Presenta el tema central y anuncia las dimensiones que desarrollarás.</li>
+        <li><strong>Desarrollo temático</strong> (3–4 párrafos): Cada párrafo = una dimensión clave. Integra autores, no los listes.</li>
+        <li><strong>Cierre integrador</strong> (1 párrafo): Resume cómo el marco sustenta tu pregunta y señala el vacío que abordarás.</li>
+      </ol>
+
+      <p><strong>Paso 2: Aplica buenas prácticas de redacción académica</strong></p>
+      <ul>
+        <li>Cita en APA (autor, año) cada idea ajena.</li>
+        <li>Parafrasea, no copies.</li>
+        <li>Usa voz activa: “Este estudio se basa en…” en lugar de “Se ha dicho que…”.</li>
+      </ul>
+
+      <p><strong>Paso 3: Revisa con esta checklist</strong></p>
+      <ul>
+        <li>✅ ¿Cada párrafo tiene una idea central?</li>
+        <li>✅ ¿Las teorías están conectadas entre sí?</li>
+        <li>✅ ¿Se menciona solo lo relevante para mi estudio?</li>
+        <li>✅ ¿Hay coherencia con mi paradigma (Día 8)?</li>
+      </ul>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un texto continuo de 800–1200 palabras con tu marco teórico redactado, citado en APA y listo para integrar en tu protocolo.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>En cuantitativo, destaca teorías que definen variables y relaciones esperadas.</li>
+        <li>En cualitativo, enfócate en conceptos que guiarán tu análisis interpretativo.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para integrar autores sin listarlos</div>
+        <p>Ayúdame a sintetizar en un solo párrafo las ideas de Gross (2015) sobre regulación emocional y Noddings (2003) sobre cuidado, mostrando cómo se complementan para entender el autocuidado en estudiantes.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el cierre integrador</div>
+        <p>Escribe un párrafo final para mi marco teórico que: resuma los aportes clave, vincule con mi problema: '[tu problema]', y señale el vacío que abordo. Usa lenguaje académico pero claro.</p>
+      </div>
+    `,
+    actividades: ["Usa estructura narrativa.", "Integra autores, no los listes.", "Revisa coherencia y citas."]
+  },
+  {
+    dia: 14,
+    titulo: "Autoevaluación Fase 2",
+    objetivo: "Revisar críticamente tu marco teórico mediante una rúbrica de autoevaluación, y tomar decisiones conscientes antes de avanzar al diseño metodológico.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema de investigación (Día 5). Ahora pregúntate:</p>
+      <ul>
+        <li>¿Mis fundamentos teóricos <strong>explican, interpretan o contextualizan</strong> ese problema?</li>
+        <li>¿Hay <strong>coherencia total</strong> entre mi paradigma, mis teorías, mis conceptos y mis antecedentes?</li>
+        <li>Si un jurado leyera mi marco teórico, ¿entendería <strong>por qué este estudio es necesario</strong>?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Usa la Rúbrica de Autoevaluación del Marco Teórico</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Criterio</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Evaluación</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Observaciones</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Coherencia paradigma-teoría</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Relevancia teórica</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Claridad conceptual</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Síntesis, no listado</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Diálogo con antecedentes</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Vinculación con mi estudio</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Rigor académico</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 2: Toma una decisión consciente</strong><br>
+      Elige: ✅ Avanzo, 🔧 Reviso parcialmente, 🔄 Reestructuro.</p>
+
+      <p><strong>Paso 3: Escribe tu “Declaración de fundamento”</strong><br>
+      En 4–5 líneas: <em>“Este estudio se sustenta en [teoría principal], que permite entender [fenómeno] desde [enfoque]. Se complementa con [otro referente] para abordar [dimensión específica]. Los antecedentes confirman que, en [tu contexto], aún se desconoce [tu aporte], lo que justifica esta investigación.”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu rúbrica de autoevaluación completada, una decisión clara y tu Declaración de fundamento escrita.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si tu marco supera 15 páginas, probablemente incluye información innecesaria.</li>
+        <li>En tesis de grado, un marco de 8–12 páginas suele ser suficiente.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar coherencia paradigma-teoría</div>
+        <p>Mi paradigma es [interpretativo] y uso las teorías: [lista]. ¿Estas teorías son compatibles con ese enfoque, o alguna pertenece claramente al positivismo? Señala solo lo que deba ajustarse.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar la Declaración de fundamento</div>
+        <p>Basado en mi marco teórico sobre [tema], redacta una declaración de 5 líneas que resuma: teoría principal, complemento, vacío y justificación. Usa lenguaje académico pero fluido.</p>
+      </div>
+    `,
+    actividades: ["Completa rúbrica integral.", "Toma decisión consciente.", "Escribe declaración de fundamento."]
+  },
+  {
+    dia: 15,
+    titulo: "Tipo y enfoque del estudio",
+    objetivo: "Justificar con claridad el tipo de estudio (exploratorio, descriptivo, explicativo) y el enfoque metodológico (cuantitativo, cualitativo o mixto) que utilizarás.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema y objetivos (Días 5–6) y a tu paradigma (Día 8). Pregúntate:</p>
+      <ul>
+        <li>¿Mi pregunta busca <strong>descubrir algo nuevo</strong>, <strong>describir una realidad</strong>, o <strong>explicar una relación</strong>?</li>
+        <li>¿Necesito <strong>números</strong> para probar una hipótesis… o <strong>palabras</strong> para comprender una experiencia… o <strong>ambos</strong>?</li>
+      </ul>
+
+      <h3>📚 Guía rápida: Tipos y enfoques</h3>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Tipo de estudio</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Propósito</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Pregunta típica</th>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Exploratorio</td>
+          <td style="padding:10px; border:1px solid #ddd;">Acercarse a un tema poco estudiado</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Qué ocurre con X?</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Descriptivo</td>
+          <td style="padding:10px; border:1px solid #ddd;">Describir características, frecuencias o perfiles</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Cómo es X? ¿Cuántos…?</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #ddd;">Explicativo</td>
+          <td style="padding:10px; border:1px solid #ddd;">Analizar causas, efectos o relaciones</td>
+          <td style="padding:10px; border:1px solid #ddd;">¿Por qué ocurre X? ¿Cómo influye A en B?</td>
+        </tr>
+      </table>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Elige el tipo de estudio</strong><br>
+      Basado en tu problema general, selecciona uno y escribe:<br>
+      <em>“Mi estudio es de tipo **[exploratorio/descriptivo/explicativo]** porque busca **[repetir el verbo de tu objetivo general]**.”</em></p>
+
+      <p><strong>Paso 2: Confirma tu enfoque metodológico</strong><br>
+      Revisa tu paradigma y objetivos. Escribe:<br>
+      <em>“Usaré un enfoque **[cuantitativo/cualitativo/mixto]** porque mi paradigma es **[nombre]** y mis objetivos requieren **[analizar números / comprender significados / ambos]**.”</em></p>
+
+      <p><strong>Paso 3: Justifica la combinación</strong><br>
+      Redacta un párrafo breve (4–5 líneas) que integre todo.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu tipo de estudio definido y justificado, tu enfoque metodológico confirmado, y un párrafo integrador que vincule tipo, enfoque, problema, objetivo y paradigma.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No elijas “mixto” por moda. Solo si ambos componentes son esenciales.</li>
+        <li>En tesis de grado, los diseños exploratorio-cualitativo o descriptivo-cuantitativo son los más viables.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para identificar el tipo de estudio desde el problema</div>
+        <p>Mi problema es: '[tu problema]'. ¿Qué tipo de estudio (exploratorio, descriptivo o explicativo) se ajusta mejor? Justifica brevemente con base en la estructura de la pregunta.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el párrafo integrador</div>
+        <p>Ayúdame a escribir un párrafo que justifique por qué mi estudio es [tipo] con enfoque [enfoque], vinculando: Mi problema: '[problema]', Mi paradigma: '[nombre]', Mi objetivo: '[objetivo]'.</p>
+      </div>
+    `,
+    actividades: ["Elige tipo de estudio.", "Confirma enfoque metodológico.", "Justifica combinación."]
+  },
+  {
+    dia: 16,
+    titulo: "Variables o dimensiones de análisis",
+    objetivo: "Identificar, clasificar y operacionalizar variables (si usas enfoque cuantitativo o mixto) o definir dimensiones/categorías de análisis (si usas enfoque cualitativo).",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu objetivo general (Día 6). Pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>elementos centrales</strong> debo observar, medir o comprender para cumplirlo?</li>
+        <li>¿Son <strong>fenómenos mensurables</strong> (ej.: frecuencia, nivel, relación)… o <strong>experiencias subjetivas</strong> (ej.: percepción, significado, narrativa)?</li>
+      </ul>
+
+      <h3>📊 Ruta A: Enfoque cuantitativo o mixto → Trabaja con VARIABLES</h3>
+      <p><strong>Paso 1: Identifica tus variables</strong></p>
+      <ul>
+        <li><strong>Variable dependiente (VD)</strong>: el fenómeno que “depende” de otros (tu resultado).</li>
+        <li><strong>Variable(s) independiente(s) (VI)</strong>: el/los factor(es) que podrían influir en la VD.</li>
+      </ul>
+
+      <p><strong>Paso 2: Operacionalízalas</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Variable</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Definición conceptual</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Definición operacional</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Instrumento previsto</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <h3>🗣️ Ruta B: Enfoque cualitativo → Trabaja con DIMENSIONES ANALÍTICAS</h3>
+      <p><strong>Paso 1: Identifica ejes temáticos centrales</strong><br>
+      Define 3–5 dimensiones que guiarán tu análisis (basadas en tu marco teórico).</p>
+
+      <p><strong>Paso 2: Define cada dimensión</strong></p>
+      <ul>
+        <li><strong>Nombre de la dimensión</strong></li>
+        <li><strong>Definición breve</strong> (basada en tu marco teórico)</li>
+        <li><strong>Guía para identificarla en los datos</strong> (ej.: ¿qué diría un participante?)</li>
+      </ul>
+
+      <h3>📎 Producto esperado</h3>
+      <p>✅ Si cuantitativo/mixto: Tabla de variables con definición conceptual, operacional e instrumento.<br>
+      ✅ Si cualitativo: Lista de 3–5 dimensiones analíticas con definición e indicadores empíricos.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No sobrecargues: mejor 2–3 variables bien definidas que 5 vagas.</li>
+        <li>En cualitativo, estas dimensiones no son categorías fijas: pueden evolucionar con los datos.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cuantitativo: operacionalizar variable</div>
+        <p>Mi variable es '[nombre]'. Su definición conceptual es '[tu definición]'. Ayúdame a redactar una definición operacional clara y a proponer un instrumento viable para estudiantes.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cualitativo: definir dimensiones</div>
+        <p>Mi estudio explora '[fenómeno]'. Basado en la teoría de [autor], sugiere 4 dimensiones analíticas útiles para guiar el análisis de entrevistas. Incluye definición y ejemplo de indicador empírico.</p>
+      </div>
+    `,
+    actividades: ["Identifica variables/dimensiones.", "Clasifícalas y define.", "Vincula con tu estudio."]
+  },
+  {
+    dia: 17,
+    titulo: "Población y muestra",
+    objetivo: "Delimitar el grupo total relevante (universo), identificar la población accesible y seleccionar una muestra viable y justificada, acorde con tu enfoque metodológico.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu objeto de estudio (Día 2). Pregúntate:</p>
+      <ul>
+        <li>¿Quiénes son las <strong>personas, casos o unidades</strong> que contienen la información que necesito?</li>
+        <li>¿Tengo <strong>acceso real</strong> a ellos?</li>
+        <li>¿Necesito <strong>representatividad estadística</strong> (cuantitativo) o <strong>riqueza informativa</strong> (cualitativo)?</li>
+      </ul>
+
+      <h3>📊 Ruta A: Enfoque cuantitativo o mixto</h3>
+      <p><strong>Paso 1: Define los tres niveles</strong></p>
+      <ul>
+        <li><strong>Universo</strong>: ¿A quién *en teoría* aplica mi estudio?</li>
+        <li><strong>Población</strong>: ¿A quién *realmente puedo acceder*?</li>
+        <li><strong>Muestra</strong>: ¿A cuántos y a quiénes *seleccionaré*?</li>
+      </ul>
+
+      <p><strong>Paso 2: Calcula tu muestra (si aplica)</strong><br>
+      Usa una calculadora online con: 95% confianza, 5% margen de error, 50% proporción.</p>
+
+      <p><strong>Paso 3: Justifica tu técnica de muestreo</strong><br>
+      Elige: aleatorio simple, estratificado, por conveniencia (solo si no hay alternativa).</p>
+
+      <h3>🗣️ Ruta B: Enfoque cualitativo</h3>
+      <p><strong>Paso 1: Define tu población objetivo</strong><br>
+      No como un número, sino como un perfil.</p>
+
+      <p><strong>Paso 2: Elige tu estrategia de selección</strong><br>
+      Opciones: muestreo intencional, bola de nieve, teórico.</p>
+
+      <p><strong>Paso 3: Determina el tamaño de la muestra</strong><br>
+      En cualitativo, por saturación temática. Para tesis de grado, 8–15 participantes suelen ser suficientes.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>✅ Si cuantitativo/mixto: Definición de universo, población y muestra; cálculo del tamaño; técnica de muestreo y justificación.<br>
+      ✅ Si cualitativo: Perfil de la población objetivo; estrategia de selección; número estimado y criterio de saturación.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Sé honesto/a sobre el acceso: si solo puedes entrevistar a compañeros, dilo.</li>
+        <li>En cuantitativo, si usas muestreo por conveniencia, evita generalizar más allá de tu contexto.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cuantitativo: calcular muestra</div>
+        <p>Mi población es de [número] estudiantes. Ayúdame a calcular el tamaño de muestra con 95% de confianza y 5% de margen de error. Luego, redacta una justificación académica para usar muestreo por conveniencia.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cualitativo: estrategia de muestreo</div>
+        <p>Mi estudio explora [tema] en [contexto]. Sugiere una estrategia de muestreo intencional adecuada y un perfil de participante ideal (incluyendo criterios de inclusión/exclusión).</p>
+      </div>
+    `,
+    actividades: ["Define universo, población, muestra.", "Calcula o justifica tamaño.", "Elige técnica de muestreo."]
+  },
+  {
+    dia: 18,
+    titulo: "Técnicas e instrumentos",
+    objetivo: "Diseñar o seleccionar instrumentos de recolección de datos (entrevista, encuesta, observación, etc.) que sean coherentes con tu enfoque, preguntas de investigación y recursos disponibles.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 75–90 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tus objetivos específicos (Día 6) y a tus variables o dimensiones (Día 16). Pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>tipo de información</strong> necesito para responder a cada objetivo?</li>
+        <li>¿Necesito <strong>profundidad</strong> (palabras, contextos) o <strong>amplitud</strong> (números, patrones)?</li>
+      </ul>
+
+      <h3>📊 Ruta A: Enfoque cuantitativo o mixto</h3>
+      <p><strong>Paso 1: Elige la técnica principal</strong><br>
+      Opciones: encuesta, escala validada, revisión documental.</p>
+
+      <p><strong>Paso 2: Adapta o diseña tu instrumento</strong><br>
+      - Si usas uno existente: cita al autor original.<br>
+      - Si diseñas uno nuevo: usa ítems claros y breves, escala Likert (1–5).</p>
+
+      <p><strong>Paso 3: Crea un borrador de tu instrumento</strong><br>
+      Ejemplo de estructura:<br>
+      > **Encuesta: Estrategias de autocuidado emocional**<br>
+      > Sección 1: Datos sociodemográficos<br>
+      > Sección 2: Frecuencia de prácticas de autocuidado (5 ítems)<br>
+      > Sección 3: Percepción de bienestar (3 ítems de escala validada)</p>
+
+      <h3>🗣️ Ruta B: Enfoque cualitativo</h3>
+      <p><strong>Paso 1: Elige la técnica principal</strong><br>
+      Opciones: entrevista semiestructurada (recomendada para tesis de grado), grupo focal, observación.</p>
+
+      <p><strong>Paso 2: Diseña tu guía de entrevista</strong></p>
+      <ul>
+        <li><strong>Introducción</strong>: presentación, propósito, confidencialidad</li>
+        <li><strong>Preguntas centrales</strong> (4–6 máximo): abiertas, neutras, vinculadas a tus dimensiones</li>
+        <li><strong>Preguntas de profundización</strong>: “¿Podrías darme un ejemplo?”</li>
+        <li><strong>Cierre</strong>: “¿Hay algo más que quieras compartir?”</li>
+      </ul>
+
+      <h3>📎 Producto esperado</h3>
+      <p>✅ Si cuantitativo/mixto: Borrador de encuesta o escala, con secciones y ejemplos de ítems.<br>
+      ✅ Si cualitativo: Guía de entrevista completa (introducción, preguntas centrales, profundización, cierre).</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Mantén tus instrumentos breves: 10–15 min para encuestas; 45–60 min para entrevistas.</li>
+        <li>Nunca copies instrumentos sin citar. El plagio metodológico también cuenta.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cuantitativo: diseñar ítems</div>
+        <p>Necesito medir '[variable]' en estudiantes universitarios. Ayúdame a diseñar 4 ítems tipo Likert claros, neutros y alineados con mi definición operacional: '[tu definición]'.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cualitativo: formular preguntas</div>
+        <p>Mi dimensión analítica es '[nombre]'. Ayúdame a formular 2 preguntas abiertas y neutras para una entrevista semiestructurada, evitando sesgos o lenguaje técnico.</p>
+      </div>
+    `,
+    actividades: ["Elige técnica principal.", "Diseña instrumento.", "Prueba mentalmente."]
+  },
+  {
+    dia: 19,
+    titulo: "Procedimientos",
+    objetivo: "Elaborar una secuencia detallada de actividades que describa cómo se llevará a cabo la investigación, desde el primer contacto con participantes hasta la finalización de la recolección de datos.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Imagina que debes explicarle tu estudio a un compañero que lo replicará. Pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>pasos concretos</strong> debe seguir?</li>
+        <li>¿En qué <strong>orden lógico</strong> deben ocurrir?</li>
+        <li>¿Qué <strong>recursos, permisos o tiempos</strong> necesita en cada etapa?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Define las fases generales</strong></p>
+      <ol>
+        <li><strong>Preparación</strong>: Revisión final del instrumento, solicitud de permisos, prueba piloto.</li>
+        <li><strong>Reclutamiento</strong>: Cómo contactarás a los participantes, cómo obtendrás su consentimiento.</li>
+        <li><strong>Recolección de datos</strong>: Lugar, fecha, duración, quién aplica el instrumento.</li>
+        <li><strong>Cierre de campo</strong>: Agradecimiento, resguardo de datos.</li>
+      </ol>
+
+      <p><strong>Paso 2: Detalla cada paso en orden cronológico</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Etapa</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Actividad</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Responsable</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Recursos necesarios</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Tiempo estimado</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 3: Crea un cronograma visual simple</strong><br>
+      Ejemplo:<br>
+      Semana 1: Preparación<br>
+      Semana 2–3: Reclutamiento + primeras entrevistas<br>
+      Semana 4: Cierre de recolección + transcripción</p>
+
+      <p><strong>Paso 4: Anticipa obstáculos y planes B</strong><br>
+      Para cada fase, anota:<br>
+      - <strong>Riesgo posible</strong>: “No responden los correos”<br>
+      - <strong>Plan de contingencia</strong>: “Usaré redes sociales del programa”</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una lista secuencial de procedimientos, un cronograma visual simple, y una breve nota de riesgos y contingencias (3–4 líneas).</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Sé realista: si solo puedes dedicar 5 horas por semana, ajusta los tiempos.</li>
+        <li>Guarda este plan: lo integrarás en tu protocolo final (Día 30).</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para estructurar los procedimientos</div>
+        <p>Mi estudio es [cualitativo/cuantitativo] sobre [tema]. Ayúdame a listar en orden lógico las 6–8 actividades clave desde la preparación hasta el cierre de campo, con responsables y recursos mínimos.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para anticipar riesgos</div>
+        <p>Mi población son estudiantes universitarios. ¿Cuáles son los 3 riesgos más comunes al reclutarlos y cómo podría mitigarlos? Dame soluciones prácticas para un estudiante sin presupuesto.</p>
+      </div>
+    `,
+    actividades: ["Define fases generales.", "Detalla pasos en orden.", "Anticipa riesgos y planes B."]
+  },
+  {
+    dia: 20,
+    titulo: "Validez y rigor",
+    objetivo: "Aplicar estrategias concretas para fortalecer la calidad y rigor de tu investigación, acordes con tu enfoque (cuantitativo, cualitativo o mixto).",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu diseño metodológico (Días 15–19). Pregúntate:</p>
+      <ul>
+        <li>Si alguien lee mis resultados, ¿podrá confiar en que son <strong>auténticos, precisos y bien fundamentados</strong>?</li>
+        <li>¿Qué <strong>puedo hacer hoy</strong> —antes de recolectar datos— para prevenir errores, sesgos o interpretaciones débiles?</li>
+      </ul>
+
+      <h3>📊 Ruta A: Enfoque cuantitativo o mixto → Validez y confiabilidad</h3>
+      <p><strong>Validez</strong>: ¿Mides lo que dices medir?<br>
+      - Usa instrumentos validados<br>
+      - Expertos revisan ítems</p>
+
+      <p><strong>Confiabilidad</strong>: ¿Obtendrías resultados similares si repites la medición?<br>
+      - Alfa de Cronbach (>0.7)<br>
+      - Instrucciones claras y estandarizadas</p>
+
+      <h3>🗣️ Ruta B: Enfoque cualitativo → Credibilidad, transferibilidad, dependencia y confirmabilidad</h3>
+      <p><strong>Credibilidad</strong>: ¿Los hallazgos reflejan la realidad de los participantes?<br>
+      - Triangulación de datos<br>
+      - Revisión por participantes</p>
+
+      <p><strong>Transferibilidad</strong>: ¿Otros pueden aplicar estos hallazgos en contextos similares?<br>
+      - Descripción densa</p>
+
+      <p><strong>Dependencia</strong>: ¿El proceso es rastreable y coherente?<br>
+      - Diario de campo</p>
+
+      <p><strong>Confirmabilidad</strong>: ¿Los hallazgos se derivan de los datos, no de tus sesgos?<br>
+      - Reflexividad<br>
+      - Codificación por pares</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p>Elige 2–3 estrategias que puedas realmente implementar y redacta tu sección de rigor.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>✅ Si cuantitativo/mixto: Breve texto sobre cómo garantizas validez y confiabilidad.<br>
+      ✅ Si cualitativo: Breve texto sobre cómo aseguras credibilidad y confirmabilidad (mínimo 2 criterios).</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>En mixto, combina ambos enfoques.</li>
+        <li>Sé honesto/a: si no puedes calcular Alfa de Cronbach, propón alternativas realistas.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cuantitativo: estimar confiabilidad</div>
+        <p>Mi instrumento mide [constructo] con [número] ítems tipo Likert. ¿Cómo puedo estimar su confiabilidad sin software estadístico avanzado? Sugiere una estrategia viable para un estudiante de grado.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para cualitativo: garantizar credibilidad</div>
+        <p>Mi estudio es cualitativo sobre [tema]. Ayúdame a redactar una estrategia breve para garantizar credibilidad, usando solo recursos accesibles (sin presupuesto ni equipo).</p>
+      </div>
+    `,
+    actividades: ["Identifica pilares de rigor.", "Aplica estrategias realistas.", "Redacta sección de rigor."]
+  },
+  {
+    dia: 21,
+    titulo: "Ética en investigación",
+    objetivo: "Elaborar un documento de consentimiento informado claro, respetuoso y adaptado a tu estudio, y definir cómo garantizarás los principios éticos fundamentales.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Antes de escribir, pregúntate con honestidad:</p>
+      <ul>
+        <li>¿Mi estudio podría causar <strong>malestar, riesgo o incomodidad</strong> a alguien?</li>
+        <li>¿Los participantes <strong>sabrán exactamente qué implica participar</strong>?</li>
+        <li>¿Podrán <strong>retirarse en cualquier momento sin consecuencias</strong>?</li>
+        <li>¿Sus datos estarán <strong>protegidos y confidenciales</strong>?</li>
+      </ul>
+
+      <h3>🧭 Los 4 principios éticos fundamentales</h3>
+      <ol>
+        <li><strong>Respeto por las personas</strong>: Los participantes deciden libremente, sin presión.</li>
+        <li><strong>Beneficencia</strong>: Maximiza beneficios, minimiza riesgos.</li>
+        <li><strong>Justicia</strong>: No explotes a grupos vulnerables; sé justo en la selección.</li>
+        <li><strong>Confidencialidad</strong>: Sus datos son privados y se usan solo para la investigación.</li>
+      </ol>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Evalúa los riesgos de tu estudio</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Tipo de riesgo</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">¿Aplica a mi estudio? (Sí/No)</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Cómo lo mitigaré</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Psicológico</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Social</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Académico</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Tecnológico</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 2: Diseña tu consentimiento informado</strong><br>
+      Usa esta estructura obligatoria:</p>
+      <ul>
+        <li><strong>Título del estudio</strong></li>
+        <li><strong>Investigador/a</strong></li>
+        <li><strong>Propósito</strong></li>
+        <li><strong>Qué implica participar</strong> (duración, actividades, lugar/forma)</li>
+        <li><strong>Riesgos y beneficios</strong></li>
+        <li><strong>Confidencialidad</strong></li>
+        <li><strong>Voluntariedad</strong></li>
+        <li><strong>Contacto</strong></li>
+        <li><strong>Declaración de consentimiento</strong></li>
+      </ul>
+
+      <p><strong>Paso 3: Define cómo aplicarás el consentimiento</strong><br>
+      - Si es <strong>digital</strong>: incluye casilla de verificación antes de comenzar.<br>
+      - Si es <strong>presencial</strong>: léelo al inicio y pide firma o grabación verbal.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una evaluación breve de riesgos y mitigaciones, un documento de consentimiento informado completo, y una nota sobre cómo lo aplicarás.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Usa lenguaje sencillo, evita tecnicismos.</li>
+        <li>En estudios con menores, necesitas consentimiento de padres + asentimiento del menor.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el consentimiento</div>
+        <p>Ayúdame a redactar un consentimiento informado para una entrevista cualitativa con estudiantes universitarios sobre estrés académico. Incluye: propósito, duración, riesgos mínimos, confidencialidad, voluntariedad y contacto. Usa lenguaje claro y respetuoso.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para evaluar riesgos éticos</div>
+        <p>Mi estudio consiste en [describe brevemente]. ¿Qué riesgos éticos potenciales identificas? Sugiere 2 formas realistas de mitigarlos como estudiante sin recursos.</p>
+      </div>
+    `,
+    actividades: ["Evalúa riesgos.", "Diseña consentimiento informado.", "Define cómo aplicarlo."]
+  },
+  {
+    dia: 22,
+    titulo: "Autoevaluación Fase 3",
+    objetivo: "Revisar críticamente tu diseño metodológico mediante una rúbrica integral, asegurando coherencia, viabilidad y rigor antes de avanzar al análisis.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Vuelve a tu problema de investigación (Día 5). Pregúntate:</p>
+      <ul>
+        <li>¿Cada decisión metodológica que tomé <strong>responde directamente a esa pregunta</strong>?</li>
+        <li>Si un jurado leyera mi diseño, ¿detectaría <strong>incoherencias, pretensiones irreales o lagunas éticas</strong>?</li>
+        <li>¿Podría <strong>ejecutar este plan</strong> con mis recursos actuales (tiempo, acceso, habilidades)?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Usa la Rúbrica Integral de Diseño Metodológico</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Criterio</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Evaluación</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Observaciones</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Coherencia global</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Viabilidad realista</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Rigor metodológico</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Ética sólida</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Claridad operativa</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Alineación con objetivos</td><td style="padding:10px; border:1px solid #ddd;"></td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 2: Toma una decisión consciente</strong><br>
+      Elige: ✅ Avanzo a la Fase 4, 🔧 Reviso parcialmente, 🔄 Replanteo parcialmente.</p>
+
+      <p><strong>Paso 3: Escribe tu “Declaración de diseño”</strong><br>
+      En 5–6 líneas: <em>“Este estudio es de tipo **[exploratorio/descriptivo/explicativo]** con enfoque **[cuantitativo/cualitativo/mixto]**. Se aplicará **[instrumento]** a una muestra de **[número y tipo de participantes]** seleccionados mediante **[técnica]**. Los datos se analizarán con **[método de análisis previsto]**. El diseño garantiza rigor mediante **[estrategia]** y ética mediante **[medida]**, siendo totalmente viable en mi contexto.”</em></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu rúbrica integral completada, una decisión clara y tu Declaración de diseño escrita.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Si usas muestreo por conveniencia, reconócelo abiertamente y evita generalizaciones amplias.</li>
+        <li>Guarda esta autoevaluación: te será útil si debes defender tu protocolo ante un comité.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo ético</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar coherencia global</div>
+        <p>Mi problema es '[problema]', uso enfoque cualitativo, pero mi objetivo dice 'determinar la relación entre X y Y'. ¿Hay incoherencia? Si es así, sugiere cómo reformular el objetivo o el enfoque.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para fortalecer la declaración de diseño</div>
+        <p>Ayúdame a redactar una declaración de diseño de 6 líneas que integre: tipo, enfoque, muestra, instrumento, análisis y ética, basada en estos elementos: [lista tus decisiones].</p>
+      </div>
+    `,
+    actividades: ["Completa rúbrica integral.", "Toma decisión consciente.", "Escribe declaración de diseño."]
+  },
+  {
+    dia: 23,
+    titulo: "Estructura del informe",
+    objetivo: "Ensamblar todas las piezas construidas (Días 1–22) en una estructura coherente y completa de protocolo de tesis, lista para ser redactada con rigor académico y formato APA.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Imagina que entregas tu protocolo a tu tutor/a o comité. Pregúntate:</p>
+      <ul>
+        <li>¿Podrían entender <strong>rpidamente</strong> el qué, por qué, cómo y para qué de tu estudio?</li>
+        <li>¿Cada sección <strong>fluye lógicamente</strong> hacia la siguiente?</li>
+        <li>¿Está todo lo esencial <strong>en el lugar correcto</strong>, sin repeticiones ni lagunas?</li>
+      </ul>
+
+      <h3>📚 Estructura recomendada para tu protocolo</h3>
+      <ol>
+        <li><strong>Portada</strong></li>
+        <li><strong>Resumen (Abstract)</strong></li>
+        <li><strong>Índice</strong></li>
+        <li><strong>1. Introducción</strong> (Días 3, 5, 6, 7)</li>
+        <li><strong>2. Marco teórico</strong> (Días 9–14)</li>
+        <li><strong>3. Metodología</strong> (Días 15–22)</li>
+        <li><strong>4. Resultados esperados</strong> (opcional)</li>
+        <li><strong>5. Discusión preliminar</strong> (opcional)</li>
+        <li><strong>6. Cronograma</strong> (Día 19)</li>
+        <li><strong>7. Referencias</strong></li>
+        <li><strong>Anexos</strong> (Días 18, 21)</li>
+      </ol>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Crea tu documento base</strong><br>
+      Abre un procesador de textos y crea un archivo llamado: <code>Protocolo_Tesis_[TuNombre].docx</code></p>
+
+      <p><strong>Paso 2: Inserta los títulos de sección</strong><br>
+      Copia la estructura anterior como esqueleto. Usa estilos de título.</p>
+
+      <p><strong>Paso 3: Pega o vincula tus productos anteriores</strong><br>
+      En cada sección, inserta el contenido que ya escribiste (problema, marco teórico, metodología, etc.).</p>
+
+      <p><strong>Paso 4: Verifica la coherencia narrativa</strong><br>
+      Lee en voz alta el flujo: Introducción → Marco → Metodología. ¿Se entiende por qué hiciste cada elección?</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un documento base de protocolo con toda la estructura organizada, las secciones principales pobladas con tu trabajo previo (editado y conectado), y una carpeta de anexos con instrumentos y consentimiento.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Usa plantillas de tu universidad si existen.</li>
+        <li>El resumen (abstract) lo redactarás el Día 24.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo estructural</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para organizar el flujo narrativo</div>
+        <p>Ayúdame a conectar estas dos secciones: mi introducción termina con '[última oración]' y mi marco teórico empieza con '[primera oración]'. Escribe una oración de transición suave y académica.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar omisiones comunes</div>
+        <p>Revisa esta lista de secciones de mi protocolo: [tu lista]. ¿Falta algún elemento esencial para un protocolo de tesis en ciencias sociales?</p>
+      </div>
+    `,
+    actividades: ["Crea documento base.", "Inserta títulos de sección.", "Pega contenido previo."]
+  },
+  {
+    dia: 24,
+    titulo: "Título y resumen",
+    objetivo: "Elaborar un título claro, preciso y atractivo, y un resumen ejecutivo (abstract) estructurado que comuniquen con eficacia el núcleo de tu estudio.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Imagina que ves tu tesis en una lista de resultados de Google Scholar. Pregúntate:</p>
+      <ul>
+        <li>¿Tu <strong>título</strong> revela el qué, dónde y cómo sin ser vago ni sensacionalista?</li>
+        <li>¿Tu <strong>resumen</strong> permite a alguien entender tu estudio completo en menos de 2 minutos?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Diseña tu título definitivo</strong><br>
+      Un buen título incluye:<br>
+      - <strong>Fenómeno central</strong> (¿qué investigas?)<br>
+      - <strong>Contexto</strong> (¿dónde o en quiénes?)<br>
+      - <strong>Enfoque o método</strong> (opcional, pero útil en cualitativo)</p>
+
+      <p>Ejemplo: <em>“Estrategias de autocuidado emocional en estudiantes universitarios: un estudio cualitativo”</em></p>
+
+      <p><strong>Paso 2: Redacta tu resumen (abstract) en español</strong><br>
+      Debe tener 150–300 palabras y responder a:</p>
+      <ul>
+        <li><strong>Contexto y problema</strong></li>
+        <li><strong>Objetivo</strong></li>
+        <li><strong>Metodología</strong></li>
+        <li><strong>Resultados esperados</strong></li>
+        <li><strong>Conclusión/Relevancia</strong></li>
+      </ul>
+
+      <p><strong>Paso 3 (opcional): Traduce tu abstract al inglés</strong></p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un título definitivo claro, preciso y atractivo, y un resumen (abstract) en español de 150–300 palabras, estructurado y autónomo. (Opcional) Abstract en inglés.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>El título y el abstract deben coincidir exactamente en contenido.</li>
+        <li>No cites autores en el abstract (excepto si es fundamental).</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo redaccional</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para mejorar un título</div>
+        <p>Mi título actual es: '[tu título]'. Sugiere 2 alternativas más precisas y atractivas que incluyan contexto y enfoque, sin superar 15 palabras.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar el abstract</div>
+        <p>Ayúdame a escribir un abstract de 250 palabras en español para una tesis cualitativa sobre [tema], con estos elementos: Contexto: [tu contexto], Objetivo: [tu objetivo], Método: [tu diseño], Resultados esperados: [tu expectativa].</p>
+      </div>
+    `,
+    actividades: ["Diseña título definitivo.", "Redacta abstract de 150–300 palabras.", "(Opcional) Traduce al inglés."]
+  },
+  {
+    dia: 25,
+    titulo: "Normas APA",
+    objetivo: "Aplicar correctamente las normas APA 7ª edición para citar fuentes en el texto y elaborar una lista de referencias precisa, completa y ordenada.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60–75 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Revisa tu protocolo (Día 23). Pregúntate:</p>
+      <ul>
+        <li>¿Todas las ideas, definiciones o datos que no son tuyos están <strong>atribuidos a su autor</strong>?</li>
+        <li>¿Mis <strong>citas en el texto</strong> coinciden exactamente con las entradas de mi lista de referencias?</li>
+        <li>¿Estoy usando <strong>parafraseo honesto</strong> (con cita) o solo cambiando palabras (plagio encubierto)?</li>
+      </ul>
+
+      <h3>📚 Lo esencial de APA 7ª edición</h3>
+      <p><strong>Cita en el texto</strong>:</p>
+      <ul>
+        <li>Parafraseo: (Apellido, año)</li>
+        <li>Cita textual (<40 palabras): “Texto exacto” (Apellido, año, p. XX)</li>
+        <li>Tres o más autores: (Apellido et al., año)</li>
+      </ul>
+
+      <p><strong>Lista de referencias</strong>:</p>
+      <ul>
+        <li>Orden alfabético por apellido del primer autor</li>
+        <li>Sangría francesa</li>
+        <li>Itálicas solo en títulos de revistas y libros</li>
+        <li>Incluir DOI si está disponible</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Revisa todas tus citas en el texto</strong><br>
+      Busca: [ ] Todas las ideas ajenas tienen (Apellido, año)</p>
+
+      <p><strong>Paso 2: Construye tu lista de referencias</strong><br>
+      1. Recopila todas las fuentes que citaste.<br>
+      2. Verifica los datos completos.<br>
+      3. Formatea cada entrada según APA 7ª.<br>
+      4. Ordena alfabéticamente y aplica sangría francesa.</p>
+
+      <p><strong>Paso 3: Verifica correspondencia</strong><br>
+      - Cada cita en el texto debe aparecer en la lista.<br>
+      - Cada entrada en la lista debe estar citada en el texto.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Todas las citas en el texto corregidas y completas, una lista de referencias en formato APA 7ª, ordenada y sin errores, y confirmación de que todas las fuentes citadas están en la lista (y viceversa).</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Usa Zotero o MyBib.com para generar referencias automáticamente. ¡Pero siempre revisa!</li>
+        <li>En APA, solo van las fuentes citadas realmente.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo técnico</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para formatear una referencia</div>
+        <p>Formatea esta fuente en APA 7ª edición: Libro: Metodología de la investigación, autores: Roberto Hernández Sampieri, Carlos Fernández Collado, Pilar Baptista Lucio, año 2014, editorial McGraw-Hill, 6ª edición.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para revisar tu lista completa</div>
+        <p>Revisa estas 3 referencias en APA 7ª y señala errores de formato, itálicas, mayúsculas o puntuación.</p>
+      </div>
+    `,
+    actividades: ["Revisa citas en el texto.", "Construye lista de referencias.", "Verifica correspondencia."]
+  },
+  {
+    dia: 26,
+    titulo: "Tablas, figuras y anexos",
+    objetivo: "Organizar y formatear los documentos complementarios (anexos) y elementos visuales (tablas, figuras) de tu protocolo, asegurando claridad, accesibilidad y coherencia con el texto principal.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Revisa tu protocolo (Días 23–25). Pregúntate:</p>
+      <ul>
+        <li>¿Qué <strong>materiales clave</strong> necesitaría otro investigador para replicar tu estudio?</li>
+        <li>¿Qué <strong>documentos éticos o técnicos</strong> respaldan la viabilidad de tu diseño?</li>
+        <li>¿Tus <strong>tablas o figuras</strong> aclaran el texto… o lo repiten innecesariamente?</li>
+      </ul>
+
+      <h3>📁 ¿Qué incluir en los anexos?</h3>
+      <p>✅ Siempre incluye:</p>
+      <ul>
+        <li>Consentimiento informado (Día 21)</li>
+        <li>Instrumento de recolección (Día 18)</li>
+        <li>Cronograma detallado (Día 19)</li>
+        <li>Tabla de operacionalización de variables (Día 16)</li>
+      </ul>
+
+      <h3>📊 Cómo formatear tablas y figuras en APA 7ª</h3>
+      <p><strong>Tablas</strong>:</p>
+      <ul>
+        <li>Número y título arriba: <strong>Tabla 1</strong> en negrita, título en cursiva.</li>
+        <li>Sin líneas verticales, mínimo de horizontales.</li>
+      </ul>
+
+      <p><strong>Figuras</strong>:</p>
+      <ul>
+        <li>Número y título abajo: <em>Figura 1.</em> Esquema del marco teórico.</li>
+        <li>Citar fuente si no es original.</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Reúne todos tus materiales para anexos</strong><br>
+      Crea una carpeta llamada <code>Anexos_Tesis_[TuNombre]</code>.</p>
+
+      <p><strong>Paso 2: Inserta referencias en el cuerpo del protocolo</strong><br>
+      Ej.: “Ver Anexo A: Consentimiento informado.”</p>
+
+      <p><strong>Paso 3: Formatea tablas y figuras (si las usas en el cuerpo)</strong></p>
+
+      <p><strong>Paso 4: Organiza los anexos al final del documento</strong><br>
+      Orden sugerido:<br>
+      - Anexo A: Consentimiento informado<br>
+      - Anexo B: Instrumento de recolección<br>
+      - Anexo C: Cronograma<br>
+      - Anexo D: Tabla de variables / matriz de antecedentes</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Una carpeta organizada de anexos en formato digital, tu protocolo principal con referencias a cada anexo, y (si aplica) tablas y figuras en el cuerpo del texto, formateadas en APA.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Nombra tus archivos claramente: <code>AnexoA_Consentimiento.docx</code></li>
+        <li>En defensas orales, los anexos suelen ser los primeros documentos que revisan los jurados.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo técnico</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para formatear una tabla en APA</div>
+        <p>Formatea esta tabla en APA 7ª: Título: Operacionalización de variables, Columnas: Variable, Definición conceptual, Definición operacional, Instrumento</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar una nota de anexo</div>
+        <p>Escribe una frase académica para referir al consentimiento informado en el cuerpo de mi protocolo, según normas APA.</p>
+      </div>
+    `,
+    actividades: ["Reúne materiales para anexos.", "Formatea tablas y figuras.", "Organiza anexos."]
+  },
+  {
+    dia: 27,
+    titulo: "Revisión de coherencia global",
+    objetivo: "Detectar y corregir inconsistencias, lagunas o desalineaciones entre las secciones de tu protocolo, garantizando que problema, marco teórico, metodología y expectativas formen un todo coherente y defendible.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 60–75 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Imagina que eres un jurado leyendo tu protocolo por primera vez. Pregúntate:</p>
+      <ul>
+        <li>¿Cada decisión metodológica <strong>responde directamente</strong> al problema planteado?</li>
+        <li>¿El marco teórico <strong>sustenta</strong> las categorías, variables o preguntas de análisis?</li>
+        <li>¿Los objetivos <strong>se pueden cumplir</strong> con el diseño descrito?</li>
+      </ul>
+
+      <h3>🔗 La cadena de coherencia: 5 eslabones clave</h3>
+      <ol>
+        <li><strong>Problema</strong> → define qué desconoces</li>
+        <li><strong>Objetivos</strong> → definen qué harás para conocerlo</li>
+        <li><strong>Marco teórico</strong> → aporta conceptos para entenderlo</li>
+        <li><strong>Metodología</strong> → describe cómo lo investigarás</li>
+        <li><strong>Resultados esperados</strong> → anticipan qué podrías encontrar</li>
+      </ol>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Usa la Checklist de Coherencia Global</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Relación</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Pregunta clave</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">¿Cumple?</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Problema → Objetivos</td><td style="padding:10px; border:1px solid #ddd;">¿Cada objetivo responde directamente a una parte del problema?</td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Objetivos → Metodología</td><td style="padding:10px; border:1px solid #ddd;">¿El tipo de estudio, enfoque e instrumentos permiten cumplir cada objetivo?</td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Marco teórico → Metodología</td><td style="padding:10px; border:1px solid #ddd;">¿Las teorías o conceptos guían la construcción de variables, dimensiones o preguntas de entrevista?</td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Metodología → Resultados esperados</td><td style="padding:10px; border:1px solid #ddd;">¿Lo que planeas recolectar permite responder a tus objetivos y, por tanto, al problema?</td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">Ética → Diseño</td><td style="padding:10px; border:1px solid #ddd;">¿El consentimiento y las medidas éticas son adecuadas para el nivel de riesgo de tu estudio?</td><td style="padding:10px; border:1px solid #ddd;"></td></tr>
+      </table>
+
+      <p><strong>Paso 2: Detecta inconsistencias comunes</strong><br>
+      ❌ Problema cualitativo (“¿Cómo viven…?”) con análisis estadístico.<br>
+      ❌ Objetivo “determinar la relación” con enfoque exploratorio-cualitativo.<br>
+      ❌ Marco teórico sobre “resiliencia” pero sin mencionarla en la guía de entrevista.</p>
+
+      <p><strong>Paso 3: Realiza una lectura diagonal</strong><br>
+      Lee solo: problema, objetivo general, declaración de diseño, abstract. ¿Se entiende la lógica completa en menos de 3 minutos?</p>
+
+      <p><strong>Paso 4: Corrige las rupturas</strong><br>
+      Para cada “No” o “Parcialmente” en tu checklist, reescribe la sección conflictiva.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Tu checklist de coherencia global completada, una lista de ajustes realizados (mínimo 1–3 correcciones), y confirmación de que tu protocolo cuenta una historia lógica y defendible.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Pide a un compañero que lea solo tu introducción y metodología: si no ve la conexión, tú tampoco la has hecho clara.</li>
+        <li>Mejor un diseño modesto pero coherente, que uno ambicioso pero contradictorio.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo crítico</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para verificar coherencia problema-método</div>
+        <p>Mi problema es: '[problema]'. Mi método es: '[diseño]'. ¿Hay coherencia lógica entre ambos? Si no, sugiere cómo ajustar el método o reformular el problema.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para alinear marco teórico e instrumento</div>
+        <p>Mi marco teórico se basa en Gross (2015) sobre regulación emocional. Mi guía de entrevista incluye preguntas sobre sueño y alimentación. ¿Esto es coherente? Si no, sugiere preguntas alineadas con la teoría.</p>
+      </div>
+    `,
+    actividades: ["Usa checklist de coherencia.", "Detecta inconsistencias.", "Corrige rupturas."]
+  },
+  {
+    dia: 28,
+    titulo: "Autoedición y estilo",
+    objetivo: "Revisar y corregir tu protocolo para garantizar claridad, precisión conceptual y formato impecable, eliminando errores que distraen o debilitan tu mensaje académico.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 75–90 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Imagina que tu protocolo será leído por alguien cansado, con poco tiempo y sin conocimiento previo de tu tema. Pregúntate:</p>
+      <ul>
+        <li>¿Cada oración <strong>transmite una idea clara</strong> sin rodeos?</li>
+        <li>¿Evité el <strong>lenguaje vago, redundante o grandilocuente</strong>?</li>
+        <li>¿Mi texto <strong>suena como yo</strong>, pero con rigor académico?</li>
+      </ul>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Revisa el estilo y la claridad (lectura en voz alta)</strong><br>
+      Lee tu protocolo en voz alta. Marca cualquier parte que:<br>
+      - Te haga tartamudear → oración muy larga<br>
+      - Suene redundante → “básicamente fundamental”<br>
+      - Use pasivas innecesarias → “Se realizó un estudio…” → mejor: “Este estudio explora…”</p>
+
+      <p><strong>Paso 2: Elimina errores comunes en español académico</strong></p>
+      <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+        <tr>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Error común</th>
+          <th style="text-align:left; padding:10px; background:#f1f1f1; border:1px solid #ddd;">Versión corregida</th>
+        </tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">“Debido a que…” (al inicio)</td><td style="padding:10px; border:1px solid #ddd;">“Como…”, “Dado que…”, o mejor: “Porque…”</td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">“Así mismo”</td><td style="padding:10px; border:1px solid #ddd;">“Asimismo”</td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">“En base a”</td><td style="padding:10px; border:1px solid #ddd;">“Con base en”</td></tr>
+        <tr><td style="padding:10px; border:1px solid #ddd;">“Impacto” como verbo</td><td style="padding:10px; border:1px solid #ddd;">“Afecta”, “influye en”, “tiene un impacto en”</td></tr>
+      </table>
+
+      <p><strong>Paso 3: Verifica coherencia terminológica</strong><br>
+      Asegúrate de usar los mismos términos para los mismos conceptos (ej.: siempre “participantes”, no “sujetos” o “individuos”).</p>
+
+      <p><strong>Paso 4: Revisa formato y presentación</strong><br>
+      - Márgenes: 2.54 cm<br>
+      - Fuente: Times New Roman 12 o Arial 11<br>
+      - Interlineado: 2.0<br>
+      - Alineación: texto justificado<br>
+      - Títulos: en negrita, sin subrayar</p>
+
+      <p><strong>Paso 5: Haz una lectura final de “lector nuevo”</strong><br>
+      Imprime tu protocolo o cámbiale el formato. Lee como si nunca lo hubieras escrito.</p>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un protocolo pulido, con estilo claro y preciso, terminología consistente en todo el documento, y formato impecable, listo para entregar según normas APA e institucionales.</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>No edites y escribas al mismo tiempo. Hoy solo editas.</li>
+        <li>Si puedes, pide a un compañero que lea un párrafo: si él/ella no lo entiende, reescríbelo.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo editorial</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para simplificar una oración compleja</div>
+        <p>Reescribe esta oración en un español académico claro y directo, con máximo 25 palabras: '[tu oración larga y confusa]'.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para corregir errores de estilo</div>
+        <p>Revisa este párrafo y elimina redundancias, pasivas innecesarias y jerga burocrática. Mantén el significado original: '[tu texto]'.</p>
+      </div>
+    `,
+    actividades: ["Revisa estilo y claridad.", "Elimina errores comunes.", "Verifica formato."]
+  },
+  {
+    dia: 29,
+    titulo: "Diario de aprendizaje",
+    objetivo: "Escribir un diario de aprendizaje auténtico que reconozca logros, desafíos, decisiones clave y próximos pasos, fortaleciendo la conciencia metacognitiva y la identidad investigadora.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 45–60 minutos</p>
+      
+      <h3>🔍 Reflexión inicial</h3>
+      <p>Cierra los ojos un momento y retrocede al Día 1. Recuerda:</p>
+      <ul>
+        <li>¿Qué sentiste al escribir tus primeras tres ideas?</li>
+        <li>¿Qué obstáculos superaste (internos o externos)?</li>
+        <li>¿En qué momento dudaste… y qué te hizo seguir?</li>
+      </ul>
+      <p>Esta lección no evalúa tu protocolo. Evalúa <strong>tu viaje</strong>.</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Responde con honestidad a estas preguntas</strong></p>
+      <ol>
+        <li><strong>Sobre tu motivación</strong>: ¿Qué idea o problema personal te impulsó a elegir este tema? ¿Esa motivación se mantuvo, cambió o se profundizó?</li>
+        <li><strong>Sobre tus decisiones clave</strong>: ¿Qué fue lo más difícil de decidir? ¿Qué criterios usaste? ¿Volverías a tomar la misma decisión?</li>
+        <li><strong>Sobre tus recursos y límites</strong>: ¿Qué limitaciones reales enfrentaste? ¿Cómo las convertiste en oportunidades de diseño realista?</li>
+        <li><strong>Sobre tu crecimiento</strong>: ¿Qué habilidad investigativa nueva desarrollaste? ¿Qué te sorprendió de ti mismo/a?</li>
+        <li><strong>Sobre tu ética y responsabilidad</strong>: ¿En qué momento pensaste en los participantes como personas, no como “datos”?</li>
+        <li><strong>Sobre lo que sigue</strong>: Si ejecutaras esta investigación, ¿qué te emociona descubrir?</li>
+      </ol>
+
+      <p><strong>Paso 2: Sintetiza en una “Carta a mi yo futuro”</strong><br>
+      Escribe una carta breve (150–200 palabras) dirigida a ti mismo/a dentro de 6 meses:</p>
+      <blockquote>
+        “Querido/a [tu nombre],<br>
+        Hoy terminé mi protocolo de tesis sobre [tema]. No fue perfecto, pero fue mío: construido con curiosidad, corregido con humildad y sostenido con disciplina. Lo que más valoro no es el documento, sino que aprendí a [logro clave]. Cuando leas esto, ya habrás [ejecutado/defendido/publicado] tu estudio. Espero que recuerdes que empezaste con una simple pregunta… y tuviste el coraje de seguirla hasta el final.<br>
+        Con orgullo,<br>
+        Tu yo del Día 29”
+      </blockquote>
+
+      <h3>📎 Producto esperado</h3>
+      <p>Un diario de aprendizaje reflexivo con respuestas a las 6 preguntas, y una “Carta a mi yo futuro” (150–200 palabras).</p>
+
+      <h3>💡 Consejos útiles</h3>
+      <ul>
+        <li>Este diario no se entrega a nadie (a menos que quieras). Es para ti.</li>
+        <li>Sé honesto/a sobre las dudas: reconocerlas es señal de madurez académica.</li>
+      </ul>
+
+      <h3>🤖 Prompts de IA para apoyo reflexivo</h3>
+      <div class="prompt-box">
+        <div class="prompt-title">Para profundizar en una respuesta</div>
+        <p>Mi respuesta a '¿qué fue lo más difícil de decidir?' fue: '[tu respuesta]'. Ayúdame a explorar las implicaciones de esa decisión para mi crecimiento como investigador/a.</p>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-title">Para redactar la carta con voz personal</div>
+        <p>Ayúdame a escribir una carta auténtica a mi yo futuro, basada en estos elementos: Tema: [tu tema], Logro: [tu habilidad desarrollada], Emoción: [lo que te motiva]. Usa un tono cálido, sincero y alentador.</p>
+      </div>
+    `,
+    actividades: ["Responde preguntas reflexivas.", "Escribe carta a tu yo futuro."]
+  },
+  {
+    dia: 30,
+    titulo: "Entrega final + celebración",
+    objetivo: "Compilar tu protocolo en un documento PDF profesional, generar tu resumen imprimible personalizado y reconocer formalmente tu compromiso con la investigación rigurosa, ética y autónoma.",
+    contenido: `
+      <p><strong>Duración estimada:</strong> 30–45 minutos</p>
+      
+      <h3>🎉 Reflexión inicial</h3>
+      <p>Detente. Respira. Mira atrás:</p>
+      <ul>
+        <li>Hace 30 días, tenías una idea vaga o una inquietud.</li>
+        <li>Hoy tienes un <strong>protocolo de investigación completo</strong>, coherente, viable y tuyo.</li>
+        <li>Nadie lo hizo por ti. <strong>Tú construiste cada pieza</strong>.</li>
+      </ul>
+      <p>Permítete sentir orgullo. Este es un hito real.</p>
+
+      <h3>✍️ Actividad principal</h3>
+      <p><strong>Paso 1: Compila tu protocolo final en PDF</strong></p>
+      <ol>
+        <li>Abre tu documento principal (<code>Protocolo_Tesis_[TuNombre].docx</code>).</li>
+        <li>Revisa una última vez: portada, índice, páginas numeradas, anexos.</li>
+        <li>Exporta a PDF: Archivo → Exportar → Crear PDF/XPS.</li>
+        <li>Nombra el archivo: <code>Protocolo_Tesis_[TuNombre]_FINAL.pdf</code></li>
+      </ol>
+
+      <p><strong>Paso 2: Genera tu resumen imprimible personalizado</strong><br>
+      En esta página, haz clic en el botón: <strong>🖨️ Descargar resumen en PDF</strong></p>
+
+      <p><strong>Paso 3: Escribe tu declaración final (opcional pero poderosa)</strong></p>
+      <blockquote>
+        “Declaro que he completado el Reto Tesis en 30 Días con integridad académica, autonomía y rigor. Este protocolo es producto de mi curiosidad, mi disciplina y mi compromiso con el conocimiento responsable.”<br><br>
+        Firma: _________________________<br>
+        Fecha: [hoy]
+      </blockquote>
+
+      <h3>📎 Producto final del reto</h3>
+      <p>✅ Un protocolo de tesis completo en PDF, listo para presentar<br>
+      ✅ Un resumen imprimible personalizado con tus 30 días de trabajo<br>
+      ✅ La conciencia clara de que eres capaz de diseñar una investigación seria, ética y viable</p>
+
+      <h3>🌟 Y ahora, ¿qué sigue?</h3>
+      <p>Tu protocolo ya está listo para:</p>
+      <ul>
+        <li>Presentarlo a tu tutor/a o comité de tesis</li>
+        <li>Solicitar aval ético si lo requiere tu institución</li>
+        <li>Iniciar la recolección de datos</li>
+      </ul>
+      <p>Recuerda: <strong>el protocolo no es el final. Es el mapa para la siguiente aventura</strong>.</p>
+
+      <h3>💬 Palabras finales</h3>
+      <p>Has demostrado que con claridad, disciplina y apoyo bien orientado, una tesis no es una montaña inescalable, sino un camino que se construye paso a paso.<br><br>
+      ¡Felicitaciones, investigador/a! El conocimiento necesita voces como la tuya.</p>
+
+      <br><br>
+      <button class="btn btn-success" onclick="generateSummaryPDF()">🖨️ Descargar resumen en PDF</button>
+    `,
+    actividades: ["Compila protocolo en PDF.", "Imprime resumen personalizado.", "Celebra tu logro."]
+  }
+];
+
+// ===== ALMACENAMIENTO Y LÓGICA =====
+const storage = {
+  get(key) { return JSON.parse(localStorage.getItem(key)) || null; },
+  set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const name = storage.get('studentName');
+  if (name) {
+    document.getElementById('welcome-screen').style.display = 'none';
+    renderLessons();
+    updateProgress();
+    checkCompletion();
+  }
+});
+
+function saveName() {
+  const input = document.getElementById('student-name');
+  const name = input.value.trim();
+  if (!name) return alert('Por favor, ingresa tu nombre.');
+  storage.set('studentName', name);
+  document.getElementById('welcome-screen').style.display = 'none';
+  renderLessons();
+}
+
+function renderLessons() {
+  const nav = document.getElementById('days-nav');
+  const container = document.getElementById('lessons-container');
+  
+  nav.innerHTML = '';
+  container.innerHTML = '';
+
+  leccionesCompletas.forEach((leccion, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn';
+    btn.textContent = leccion.dia;
+    btn.onclick = () => showLesson(index);
+    nav.appendChild(btn);
+
+    const div = document.createElement('div');
+    div.className = 'lesson';
+    div.id = `lesson-${leccion.dia}`;
+    div.innerHTML = `
+      <h2>Día ${leccion.dia}: ${leccion.titulo}</h2>
+      <p><strong>Objetivo:</strong> ${leccion.objetivo}</p>
+      ${leccion.contenido}
+      
+      <h3>📓 Tus notas personales</h3>
+      <textarea id="notes-${leccion.dia}" placeholder="Escribe tus reflexiones, avances o dudas..."></textarea>
+      <button class="btn" onclick="saveNotes(${leccion.dia})">Guardar notas</button>
+      
+      <br><br>
+      <button class="btn btn-success" onclick="markDayComplete(${leccion.dia})">
+        ✅ Marcar como completado
+      </button>
+    `;
+    container.appendChild(div);
+  });
+
+  updateNavButtons();
+  showLesson(0);
+}
+
+function showLesson(index) {
+  document.querySelectorAll('.lesson').forEach(el => el.classList.remove('active'));
+  document.getElementById(`lesson-${leccionesCompletas[index].dia}`).classList.add('active');
+  document.querySelectorAll('.day-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === index);
+  });
+  // Cargar notas
+  const dia = leccionesCompletas[index].dia;
+  const notes = storage.get(`notes_day_${dia}`) || '';
+  document.getElementById(`notes-${dia}`).value = notes;
+}
+
+function updateNavButtons() {
+  const completed = storage.get('completedDays') || {};
+  document.querySelectorAll('.day-btn').forEach((btn, i) => {
+    const dia = leccionesCompletas[i].dia;
+    btn.classList.remove('completed');
+    if (completed[dia]) {
+      btn.classList.add('completed');
+    }
+  });
+}
+
+function markDayComplete(dia) {
+  let completed = storage.get('completedDays') || {};
+  completed[dia] = true;
+  storage.set('completedDays', completed);
+  updateProgress();
+  updateNavButtons();
+  checkCompletion();
+  alert(`✅ Día ${dia} completado. ¡Sigue así!`);
+}
+
+function updateProgress() {
+  const total = leccionesCompletas.length;
+  const completed = Object.keys(storage.get('completedDays') || {}).length;
+  const percent = (completed / total) * 100;
+  document.getElementById('progress-fill').style.width = `${percent}%`;
+}
+
+function checkCompletion() {
+  const completed = storage.get('completedDays') || {};
+  if (Object.keys(completed).length === leccionesCompletas.length) {
+    document.getElementById('completion-banner').style.display = 'block';
+  }
+}
+
+function saveNotes(dia) {
+  const textarea = document.getElementById(`notes-${dia}`);
+  if (textarea) {
+    storage.set(`notes_day_${dia}`, textarea.value);
+    alert('Notas guardadas ✔️');
+  }
+}
+
+function generateSummaryPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const name = localStorage.getItem('studentName') || 'Estudiante';
+  const date = new Date().toLocaleDateString('es-ES');
+
+  doc.setFontSize(18);
+  doc.text("📄 Resumen del Reto Tesis en 30 Días", 20, 20);
+  doc.setFontSize(12);
+  doc.text(`Estudiante: ${name}`, 20, 30);
+  doc.text(`Fecha de finalización: ${date}`, 20, 40);
+  doc.text("Tareas completadas:", 20, 50);
+
+  let y = 60;
+  for (let i = 0; i < leccionesCompletas.length; i++) {
+    doc.text(`✓ Día ${leccionesCompletas[i].dia}: ${leccionesCompletas[i].titulo}`, 25, y);
+    y += 7;
+    if (y > 280) {
+      doc.addPage();
+      y = 20;
+    }
+  }
+
+  doc.save(`Resumen_RetoTesis_${name.replace(/\s+/g, '_')}.pdf`);
+}
+</script>
+
+</body>
+</html>
